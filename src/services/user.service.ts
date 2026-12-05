@@ -35,3 +35,17 @@ export async function findUserById(id: string) {
 
   return users.find((user) => user.id === id);
 }
+
+// delete by id
+
+export async function deleteUserById(id: string) {
+  const users = await getUsers();
+
+  const updatedUsers = users.filter((user) => user.id !== id);
+
+  await writeFile(
+    filePath,
+    JSON.stringify(updatedUsers, null, 2),
+    "utf-8",
+  );
+}

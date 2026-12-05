@@ -21,12 +21,31 @@ export const generateRefreshToken = (userId: string) => {
   );
 };
 
-// Verify access token
+// Verify refresh token
 export const verifyRefreshToken = (refreshToken: string) => {
   try {
     const decoded = jwt.verify(
       refreshToken,
       process.env.REFRESH_SECRET!,
+    );
+
+    if (typeof decoded === "string" || typeof decoded.id !== "string") {
+      return null;
+    }
+
+    return decoded;
+  } catch {
+    return null;
+  }
+};
+
+
+// Verify access token
+export const verifyAccessToken = (accessToken: string) => {
+  try {
+    const decoded = jwt.verify(
+      accessToken,
+      process.env.ACCESS_SECRET!,
     );
 
     if (typeof decoded === "string" || typeof decoded.id !== "string") {

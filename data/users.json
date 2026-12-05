@@ -12,5 +12,12 @@
     "email": "a2@gmail.ocm",
     "passwordHash": "$2b$12$ds68xciheKEl2QbS4iu46.FLlQDO9wotVnnc1WPF1HKXHNy8tRimu",
     "createdAt": "2026-12-05T11:03:34.833Z"
+  },
+  {
+    "id": "c54db95a-e539-4a2c-b8cd-a5850a03c90e",
+    "name": "arpan",
+    "email": "a3@gmail.com",
+    "passwordHash": "$2b$12$jEiioTUtRvTzVMvXgi1jwuqotbWXKCD2J9fNIgHP0nhZcdX4yeinS",
+    "createdAt": "2026-12-05T11:27:02.525Z"
   }
 ]
