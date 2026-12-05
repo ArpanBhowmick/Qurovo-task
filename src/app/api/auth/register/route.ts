@@ -3,6 +3,7 @@ import { createUser, findUserByEmail } from "@/services/user.service";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
+import { resolveMx } from "node:dns/promises";
 
 export async function POST(req: Request) {
   try {
@@ -50,6 +51,19 @@ export async function POST(req: Request) {
       );
     }
 
+
+    // domain validation 
+    const domain = normalizedEmail.split("@")[1];
+
+const records = await resolveMx(domain).catch(() => []);
+
+if (!records.some((record) => record.exchange && record.exchange !== ".")) {
+  return NextResponse.json(
+    { message: "Invalid email domain" },
+    { status: 400 }
+  );
+}
+
     // Validate password
     if (password.length < 8 || Buffer.byteLength(password) > 72) {
       return NextResponse.json(
@@ -96,6 +110,7 @@ export async function POST(req: Request) {
           id: user.id,
           name: user.name,
           email: user.email,
+          createdAt: user.createdAt,
         },
       },
       { status: 201 },

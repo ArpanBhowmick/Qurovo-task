@@ -5,5 +5,12 @@
     "email": "john@example.com",
     "passwordHash": "$2b$12$JVZe4JmeYFjgFfutInpR2.9wvvlv4e8p9mBsBe71/Prp1/DVL02BC",
     "createdAt": "2026-12-05T08:26:30.443Z"
+  },
+  {
+    "id": "40c48fea-eae9-4d2c-bb69-2cf3feabcf4e",
+    "name": "arpan bhowmick",
+    "email": "a2@gmail.ocm",
+    "passwordHash": "$2b$12$ds68xciheKEl2QbS4iu46.FLlQDO9wotVnnc1WPF1HKXHNy8tRimu",
+    "createdAt": "2026-12-05T11:03:34.833Z"
   }
 ]

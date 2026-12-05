@@ -3,7 +3,7 @@ import { findUserByEmail } from "@/services/user.service";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 
-export async function POST(req: NextResponse) {
+export async function POST(req: Request) {
   try {
     const { email, password } = await req.json();
 
@@ -73,6 +73,7 @@ export async function POST(req: NextResponse) {
           id: user.id,
           name: user.name,
           email: user.email,
+          createdAt: user.createdAt,
         },
       },
       { status: 200 },

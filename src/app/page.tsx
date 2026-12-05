@@ -1,3 +1,5 @@
-export default function Home() {
-  return <div>hello this is my assignment</div>;
+import { redirect } from "next/navigation";
+
+export default function HomePage() {
+  redirect("/login");
 }
