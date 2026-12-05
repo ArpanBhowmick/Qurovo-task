@@ -1,0 +1,9 @@
+[
+  {
+    "id": "89191cb1-25ef-4219-b9e5-a94438737b22",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "passwordHash": "$2b$12$JVZe4JmeYFjgFfutInpR2.9wvvlv4e8p9mBsBe71/Prp1/DVL02BC",
+    "createdAt": "2026-12-05T08:26:30.443Z"
+  }
+]
